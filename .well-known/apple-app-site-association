@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["25AC64A6KS.com.ldapps.familyos"],
+        "components": [
+          { "/": "/rejoindre", "comment": "Partner invitation — opens the app on the join screen" },
+          { "/": "/rejoindre*", "comment": "Partner invitation with query params" }
+        ]
+      }
+    ]
+  }
+}

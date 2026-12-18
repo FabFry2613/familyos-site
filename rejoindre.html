@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Family OS · Rejoindre</title>
+  <meta name="description" content="Installez Family OS et rejoignez votre partenaire. L'organisation du foyer, à deux, en privé." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .invite { text-align: center; }
+    .stores { display: flex; flex-direction: column; gap: 12px; margin: 22px 0 6px; }
+    .store {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 22px; border-radius: 14px; font-weight: 600; font-size: 17px;
+      background: var(--text); color: var(--surface); border: 1px solid var(--text);
+      box-shadow: 0 10px 26px rgba(42, 35, 32, 0.12);
+    }
+    .store:hover { text-decoration: none; opacity: 0.94; }
+    .store small { display: block; font-weight: 500; font-size: 12px; opacity: 0.8; line-height: 1; margin-bottom: 2px; }
+    .store .big { font-size: 17px; line-height: 1.1; }
+    .store .stack { text-align: left; }
+    .secondary { margin-top: 10px; font-size: 15px; }
+    #qrbox { display: none; margin: 18px auto 4px; padding: 16px; width: max-content; background: #fff; border-radius: 14px; border: 1px solid var(--border); }
+    #qrbox canvas, #qrbox img { display: block; }
+    .steps { text-align: left; }
+    .steps li { margin-bottom: 8px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="name">Family OS</div>
+    <div class="tag" data-i="tagline">Votre vie, enfin visible.</div>
+  </header>
+
+  <main class="wrap invite">
+    <span class="pill" data-i="pill">Invitation privée</span>
+    <h1 id="greet">Rejoignez votre partenaire sur Family OS</h1>
+    <p class="lead" data-i="lead">Installez l'application, puis ouvrez l'invitation pour partager le même quotidien — en privé, chiffré sur vos téléphones.</p>
+
+    <div class="card">
+      <div class="stores" id="stores">
+        <a class="store" id="btn-ios" href="#"><span class="stack"><small>iPhone / iPad</small><span class="big" data-i="iosBtn">Télécharger sur l'App Store</span></span></a>
+        <a class="store" id="btn-android" href="#"><span class="stack"><small>Android</small><span class="big" data-i="androidBtn">Disponible sur Google Play</span></span></a>
+      </div>
+      <div id="qrbox"><div id="qr"></div></div>
+      <p class="secondary" id="desktop-hint" data-i="desktopHint" hidden>Ouvrez cette page sur votre téléphone, ou scannez le QR code ci-dessus.</p>
+      <p class="secondary"><a id="open-app" href="#" data-i="openInstalled">Déjà installé ? Ouvrir l'application</a></p>
+    </div>
+
+    <div class="card">
+      <h2 data-i="nextTitle">Et ensuite ?</h2>
+      <ol class="steps">
+        <li data-i="step1">Installez l'application avec le bouton ci-dessus.</li>
+        <li data-i="step2">Rouvrez ce lien : l'app s'ouvrira sur l'écran « Rejoindre ».</li>
+        <li data-i="step3">La personne qui vous a envoyé ce lien vous donnera la <strong>phrase secrète</strong> à saisir (elle n'est jamais dans ce lien).</li>
+      </ol>
+    </div>
+
+    <footer class="site">
+      <span>© 2026 Éclat Sacré</span>
+      <a href="confidentialite.html" data-i="privacy">Confidentialité</a>
+      <a href="index.html" data-i="home">Family OS</a>
+    </footer>
+  </main>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script>
+    (function () {
+      var APP_STORE = 'https://apps.apple.com/app/id6817534742';
+      var PLAY = 'https://play.google.com/store/apps/details?id=com.ldapps.familyos';
+
+      // Payload lives in the fragment (#…), which the browser never sends to the server.
+      var params = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      var code = params.get('code') || '';
+      var from = (params.get('from') || '').trim().slice(0, 40); // cap: link-supplied, untrusted
+
+      // --- localization (fr/es/pt/en) ---
+      var L = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      if (['fr', 'es', 'pt'].indexOf(L) === -1) L = 'en';
+      var T = {
+        fr: {
+          tagline: 'Votre vie, enfin visible.', pill: 'Invitation privée',
+          greet: function (n) { return n ? ('Rejoignez ' + n + ' sur Family OS') : 'Vous avez une invitation sur Family OS'; },
+          lead: "Installez l'application, puis ouvrez l'invitation pour partager le même quotidien — en privé, chiffré sur vos téléphones.",
+          iosBtn: "Télécharger sur l'App Store", androidBtn: 'Disponible sur Google Play',
+          desktopHint: 'Ouvrez cette page sur votre téléphone, ou scannez le QR code ci-dessus.',
+          openInstalled: "Déjà installé ? Ouvrir l'application",
+          nextTitle: 'Et ensuite ?',
+          step1: "Installez l'application avec le bouton ci-dessus.",
+          step2: "Rouvrez ce lien : l'app s'ouvrira sur l'écran « Rejoindre ».",
+          step3: 'La personne qui vous a envoyé ce lien vous donnera la phrase secrète à saisir (elle n’est jamais dans ce lien).',
+          privacy: 'Confidentialité', home: 'Family OS'
+        },
+        en: {
+          tagline: 'Your life, finally visible.', pill: 'Private invitation',
+          greet: function (n) { return n ? ('Join ' + n + ' on Family OS') : 'You’re invited to Family OS'; },
+          lead: 'Install the app, then open the invitation to share one plan — private and encrypted on your phones.',
+          iosBtn: 'Download on the App Store', androidBtn: 'Get it on Google Play',
+          desktopHint: 'Open this page on your phone, or scan the QR code above.',
+          openInstalled: 'Already installed? Open the app',
+          nextTitle: 'What happens next?',
+          step1: 'Install the app with the button above.',
+          step2: 'Open this link again: the app opens on the “Join” screen.',
+          step3: 'The person who invited you will give you the secret phrase to type (it is never in this link).',
+          privacy: 'Privacy', home: 'Family OS'
+        },
+        es: {
+          tagline: 'Tu vida, por fin visible.', pill: 'Invitación privada',
+          greet: function (n) { return n ? ('Únete a ' + n + ' en Family OS') : 'Te han invitado a Family OS'; },
+          lead: 'Instala la app y abre la invitación para compartir la misma agenda — en privado y cifrado en vuestros teléfonos.',
+          iosBtn: 'Descargar en el App Store', androidBtn: 'Disponible en Google Play',
+          desktopHint: 'Abre esta página en tu teléfono o escanea el código QR de arriba.',
+          openInstalled: '¿Ya instalada? Abrir la app',
+          nextTitle: '¿Y ahora qué?',
+          step1: 'Instala la app con el botón de arriba.',
+          step2: 'Vuelve a abrir este enlace: la app se abrirá en la pantalla «Unirse».',
+          step3: 'La persona que te invitó te dará la frase secreta para escribir (nunca está en este enlace).',
+          privacy: 'Privacidad', home: 'Family OS'
+        },
+        pt: {
+          tagline: 'A sua vida, finalmente visível.', pill: 'Convite privado',
+          greet: function (n) { return n ? ('Junta-te a ' + n + ' no Family OS') : 'Tens um convite para o Family OS'; },
+          lead: 'Instala a app e abre o convite para partilharem o mesmo plano — em privado e cifrado nos vossos telemóveis.',
+          iosBtn: 'Descarregar na App Store', androidBtn: 'Obter no Google Play',
+          desktopHint: 'Abre esta página no teu telemóvel ou faz scan do código QR acima.',
+          openInstalled: 'Já instalada? Abrir a app',
+          nextTitle: 'E depois?',
+          step1: 'Instala a app com o botão acima.',
+          step2: 'Volta a abrir esta ligação: a app abre no ecrã «Juntar-se».',
+          step3: 'Quem te convidou vai dar-te a frase secreta para introduzir (nunca está nesta ligação).',
+          privacy: 'Privacidade', home: 'Family OS'
+        }
+      }[L];
+
+      document.documentElement.lang = L;
+      // apply simple text nodes
+      Object.keys(T).forEach(function (k) {
+        if (k === 'greet') return;
+        var el = document.querySelector('[data-i="' + k + '"]');
+        if (el) el.textContent = T[k];
+      });
+      document.getElementById('greet').textContent = T.greet(from);
+      document.title = 'Family OS · ' + (from ? T.greet(from) : T.pill);
+
+      // --- store links + deep link ---
+      document.getElementById('btn-ios').href = APP_STORE;
+      document.getElementById('btn-android').href = PLAY;
+      var deep = 'familyos://rejoindre';
+      var dq = [];
+      if (code) dq.push('code=' + encodeURIComponent(code));
+      if (from) dq.push('from=' + encodeURIComponent(from));
+      if (dq.length) deep += '#' + dq.join('&');
+      document.getElementById('open-app').href = deep;
+
+      // --- platform detection ---
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+      var isAndroid = /Android/i.test(ua);
+      var ios = document.getElementById('btn-ios');
+      var android = document.getElementById('btn-android');
+      if (isIOS) { android.hidden = true; }
+      else if (isAndroid) { ios.hidden = true; }
+      else {
+        // desktop: show both + a QR of this very page so the partner can scan it
+        document.getElementById('desktop-hint').hidden = false;
+        try {
+          var box = document.getElementById('qrbox');
+          box.style.display = 'block';
+          new QRCode(document.getElementById('qr'), { text: location.href, width: 180, height: 180, colorDark: '#2a2320', colorLight: '#ffffff' });
+        } catch (e) { /* QR is a nicety; the buttons still work */ }
+      }
+    })();
+  </script>
+</body>
+</html>

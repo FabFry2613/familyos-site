@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ldapps.familyos",
+      "sha256_cert_fingerprints": [
+        "98:E1:F6:6D:B9:C0:1C:9B:19:D6:B7:6E:EF:04:16:82:36:C7:DA:4D:B3:1D:E8:6F:EA:2F:17:4F:5E:07:03:1F",
+        "08:FF:A5:BD:90:56:E6:93:7A:57:0C:FC:AF:31:5B:E0:1E:63:9C:F9:AF:84:CC:30:FD:A1:C6:B6:21:D1:6E:EE"
+      ]
+    }
+  }
+]
